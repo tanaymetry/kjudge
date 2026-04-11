@@ -68,19 +68,25 @@
             padding: 2rem;
         }
         .hero h1 {
-            font-size: 4rem;
+            font-size: 3.5rem;
             margin-bottom: 1rem;
             color: var(--primary);
+            font-weight: 700;
         }
         .hero p {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             margin-bottom: 2rem;
             color: var(--secondary);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
         }
         .hero .buttons {
             display: flex;
             gap: 1rem;
             justify-content: center;
+            flex-wrap: wrap;
         }
         .hero a {
             background: var(--primary);
@@ -90,6 +96,7 @@
             border-radius: 5px;
             font-weight: bold;
             transition: background 0.3s;
+            font-size: 1rem;
         }
         .hero a:hover {
             background: var(--accent);
@@ -99,6 +106,38 @@
         }
         .hero a.secondary:hover {
             background: var(--text);
+        }
+        .about {
+            padding: 4rem 2rem;
+            background: var(--background);
+            text-align: center;
+        }
+        .about h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .about p {
+            font-size: 1.1rem;
+            color: var(--text);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+        .about .highlight {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+        .about .highlight h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .about .highlight p {
+            color: var(--secondary);
         }
     </style>
 </head>
@@ -115,12 +154,21 @@
     <section class="hero">
         <div>
             <h1>kJudge</h1>
-            <p>A powerful, command-line tool for competitive programming</p>
+            <p>A powerful, command-line tool for competitive programming that manages test cases, fetches samples from Codeforces, compiles and runs solutions in C++/Java/Python, performs automatic stress testing, and shows clear diffs.</p>
             <div class="buttons">
                 <a href="features.html">Learn More</a>
                 <a href="download.html" class="secondary">Download</a>
             </div>
         </div>
+    </section>
+    <section class="about">
+        <h2>What is kJudge?</h2>
+        <p>kJudge simplifies competitive programming by providing a local judge environment. Instead of manually downloading test cases and checking outputs, kJudge automates the entire process, allowing you to focus on solving problems.</p>
+        <div class="highlight">
+            <h3>Why kJudge?</h3>
+            <p>Built for speed and efficiency, kJudge integrates seamlessly into your workflow. Fetch samples with a single command, run tests instantly, and debug with colored diffs. Perfect for Codeforces, AtCoder, and more.</p>
+        </div>
+        <p>Whether you're preparing for contests or practicing algorithms, kJudge streamlines your development process with powerful features like stress testing and interactive debugging.</p>
     </section>
 </body>
 </html><!DOCTYPE html>

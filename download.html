@@ -67,14 +67,18 @@
             padding-top: 100px; /* Account for fixed nav */
             min-height: 100vh;
             background: var(--light-bg);
+            padding-bottom: 4rem;
         }
         .download h1 {
             color: var(--primary);
             margin-bottom: 1rem;
+            font-size: 2.5rem;
         }
         .download p {
             color: var(--secondary);
             margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
         }
         .download a {
             background: var(--primary);
@@ -84,9 +88,29 @@
             border-radius: 5px;
             font-weight: bold;
             transition: background 0.3s;
+            font-size: 1rem;
         }
         .download a:hover {
             background: var(--accent);
+        }
+        .instructions {
+            margin-top: 3rem;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .instructions h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .instructions ol {
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .instructions li {
+            margin-bottom: 1rem;
         }
     </style>
 </head>
@@ -103,8 +127,18 @@
     <section class="download">
         <div class="container">
             <h1>Download kJudge</h1>
-            <p>Ready to boost your competitive programming workflow?</p>
+            <p>Ready to boost your competitive programming workflow? Get started with kJudge today.</p>
             <a href="https://github.com/Byte-ne/kJudge/releases">Download Now</a>
+            <div class="instructions">
+                <h2>Installation</h2>
+                <ol>
+                    <li>Download the kjudge.exe from the releases page.</li>
+                    <li>Run the executable - it will guide you through installation.</li>
+                    <li>Choose to install permanently for global access.</li>
+                    <li>Use <code>kjudge</code> commands from anywhere in your terminal.</li>
+                </ol>
+                <p><em>Note: On Windows, you may need to refresh your terminal for PATH updates.</em></p>
+            </div>
         </div>
     </section>
 </body>
