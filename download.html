@@ -40,10 +40,9 @@
             align-items: center;
             border-bottom: 1px solid #e2e8f0;
         }
-        nav .logo {
-            font-size: 1.5rem;
-            color: var(--primary);
-            font-weight: 400;
+        nav .logo img {
+            height: 40px;
+            width: auto;
         }
         nav .nav-center {
             display: flex;
@@ -224,8 +223,11 @@
 </head>
 <body>
     <nav>
-        <div class="logo">KJ</div>
+        <div class="logo">
+            <a href="index.html"><img src="true_logo.png" alt="kJudge" /></a>
+        </div>
         <ul class="nav-center">
+            <li><a href="index.html">Home</a></li>
             <li class="dropdown">
                 <a href="features.html">Features <span class="material-symbols-outlined arrow">arrow_drop_down</span></a>
                 <ul class="dropdown-menu">
@@ -234,10 +236,10 @@
                     <li><a href="features.html#stress">Stress Testing</a></li>
                 </ul>
             </li>
-            <li><a href="download.html">Download</a></li>
+            <li><a href="releases.html">Releases</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
         </ul>
-        <div class="nav-right">
-            <a href="docs/index.html">Docs</a>
+        <div class="nav-right"><a href="releases.html">Download</a></div>
         </div>
     </nav>
     <main class="page">

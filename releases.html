@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Releases - kJudge</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --background: #ffffff;
+            --text: #1f2937;
+            --light-bg: #f8fafc;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #ffffff;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        nav .logo img {
+            height: 40px;
+            width: auto;
+        }
+        nav .nav-center {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        nav .nav-center li {
+            position: relative;
+            margin: 0 1.25rem;
+        }
+        nav .nav-center li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 400;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        nav .nav-center li a:hover {
+            color: var(--primary);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        nav .nav-center .arrow {
+            margin-left: 0.25rem;
+            font-size: 1rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+        }
+        nav .nav-center .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 110%;
+            left: 0;
+            background: #ffffff;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+            border-radius: 0;
+            min-width: 220px;
+            z-index: 1001;
+            padding: 0.5rem 0;
+        }
+        nav .nav-center .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        nav .nav-center .dropdown-menu li a {
+            display: block;
+            padding: 0.85rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+        nav .nav-center .dropdown-menu li a:hover {
+            background: var(--light-bg);
+            color: var(--primary);
+        }
+        nav .nav-right a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+        nav .nav-right a:hover {
+            color: var(--primary);
+        }
+        .page {
+            padding-top: 112px;
+        }
+        .hero {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            background: var(--light-bg);
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .section {
+            padding: 3rem 2rem;
+        }
+        .release-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .release-card {
+            border: 1px solid #e2e8f0;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            background: #ffffff;
+            border-radius: 0;
+        }
+        .release-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .release-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+        .release-date {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+        .release-badge {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.85rem;
+            border-radius: 0;
+        }
+        .release-badge.stable {
+            background: var(--primary);
+        }
+        .release-description {
+            color: var(--text);
+            margin: 1rem 0;
+            line-height: 1.7;
+        }
+        .release-downloads {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .download-btn {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 0;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+        .download-btn:hover {
+            background: var(--accent);
+        }
+        .download-btn.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        .download-btn.secondary:hover {
+            background: var(--light-bg);
+        }
+        .footer {
+            padding: 3rem 2rem;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <a href="index.html"><img src="true_logo.png" alt="kJudge" /></a>
+        </div>
+        <ul class="nav-center">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="features.html">Features <span class="material-symbols-outlined arrow">arrow_drop_down</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="features.html#fetch">Fetch Samples</a></li>
+                    <li><a href="features.html#run">Run & Test</a></li>
+                    <li><a href="features.html#stress">Stress Testing</a></li>
+                </ul>
+            </li>
+            <li><a href="releases.html">Releases</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+        <div class="nav-right"><a href="releases.html">Download</a></div>
+    </nav>
+
+    <div class="page">
+        <section class="hero">
+            <div>
+                <h1>Releases</h1>
+                <p>Download kJudge and stay up to date with the latest versions and improvements.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="release-list">
+                <div class="release-card">
+                    <div class="release-header">
+                        <div>
+                            <div class="release-title">v1.2.0</div>
+                            <div class="release-date">April 10, 2026</div>
+                        </div>
+                        <span class="release-badge stable">Latest</span>
+                    </div>
+                    <p class="release-description">
+                        Improved stress test generation with better random input creation. Added support for custom checkers and streaming output validation. Fixed edge cases in sample parsing for nested problem directories.
+                    </p>
+                    <div class="release-downloads">
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.2.0/kJudge-1.2.0-Windows.exe" class="download-btn">Windows (exe)</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.2.0/kJudge-1.2.0-macos.dmg" class="download-btn">macOS</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.2.0/kJudge-1.2.0-linux.tar.gz" class="download-btn">Linux</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/tag/v1.2.0" class="download-btn secondary">View on GitHub</a>
+                    </div>
+                </div>
+
+                <div class="release-card">
+                    <div class="release-header">
+                        <div>
+                            <div class="release-title">v1.1.5</div>
+                            <div class="release-date">March 28, 2026</div>
+                        </div>
+                        <span class="release-badge">Stable</span>
+                    </div>
+                    <p class="release-description">
+                        Performance improvements in test output parsing. Better error messages for missing dependencies. Added interactive mode for manual test walkthrough.
+                    </p>
+                    <div class="release-downloads">
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.1.5/kJudge-1.1.5-Windows.exe" class="download-btn">Windows (exe)</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.1.5/kJudge-1.1.5-macos.dmg" class="download-btn">macOS</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.1.5/kJudge-1.1.5-linux.tar.gz" class="download-btn">Linux</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/tag/v1.1.5" class="download-btn secondary">View on GitHub</a>
+                    </div>
+                </div>
+
+                <div class="release-card">
+                    <div class="release-header">
+                        <div>
+                            <div class="release-title">v1.1.0</div>
+                            <div class="release-date">March 10, 2026</div>
+                        </div>
+                        <span class="release-badge">Stable</span>
+                    </div>
+                    <p class="release-description">
+                        Added Codeforces API integration for sample fetching. Support for multiple problem types (standard I/O, interactive, output-only). Improved YAML configuration schema.
+                    </p>
+                    <div class="release-downloads">
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.1.0/kJudge-1.1.0-Windows.exe" class="download-btn">Windows (exe)</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.1.0/kJudge-1.1.0-macos.dmg" class="download-btn">macOS</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.1.0/kJudge-1.1.0-linux.tar.gz" class="download-btn">Linux</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/tag/v1.1.0" class="download-btn secondary">View on GitHub</a>
+                    </div>
+                </div>
+
+                <div class="release-card">
+                    <div class="release-header">
+                        <div>
+                            <div class="release-title">v1.0.0</div>
+                            <div class="release-date">February 15, 2026</div>
+                        </div>
+                        <span class="release-badge">Initial</span>
+                    </div>
+                    <p class="release-description">
+                        Initial release of kJudge. Core features: sample fetching, local test running, stress testing. Support for custom test directories and problem configuration via YAML.
+                    </p>
+                    <div class="release-downloads">
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.0.0/kJudge-1.0.0-Windows.exe" class="download-btn">Windows (exe)</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.0.0/kJudge-1.0.0-macos.dmg" class="download-btn">macOS</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/download/v1.0.0/kJudge-1.0.0-linux.tar.gz" class="download-btn">Linux</a>
+                        <a href="https://github.com/Byte-ne/kJudge/releases/tag/v1.0.0" class="download-btn secondary">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 kJudge. Built with speed in mind.</p>
+    </footer>
+</body>
+</html>
