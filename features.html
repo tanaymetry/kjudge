@@ -28,8 +28,7 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: var(--background);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: transparent;
             z-index: 1000;
             padding: 1rem 2rem;
             display: flex;
@@ -41,20 +40,65 @@
             font-weight: bold;
             color: var(--primary);
         }
-        nav ul {
-            list-style: none;
+        nav .nav-center {
             display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
         }
-        nav ul li {
-            margin-left: 2rem;
+        nav .nav-center li {
+            position: relative;
+            margin: 0 1rem;
         }
-        nav ul li a {
+        nav .nav-center li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        nav .nav-center li a:hover {
+            color: var(--primary);
+        }
+        nav .nav-center .arrow {
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+        }
+        nav .nav-center .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--background);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            min-width: 200px;
+            z-index: 1001;
+        }
+        nav .nav-center .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        nav .nav-center .dropdown-menu li {
+            margin: 0;
+        }
+        nav .nav-center .dropdown-menu li a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+        nav .nav-center .dropdown-menu li a:hover {
+            background: var(--light-bg);
+            color: var(--primary);
+        }
+        nav .nav-right a {
             text-decoration: none;
             color: var(--text);
             font-weight: 500;
             transition: color 0.3s;
         }
-        nav ul li a:hover {
+        nav .nav-right a:hover {
             color: var(--primary);
         }
         .container {
@@ -138,29 +182,37 @@
 </head>
 <body>
     <nav>
-        <div class="logo">kJudge</div>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="features.html">Features</a></li>
+        <div class="logo">KJ</div>
+        <ul class="nav-center">
+            <li class="dropdown">
+                <a href="features.html">Features <span class="arrow">▼</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="features.html#fetch">Fetch Samples</a></li>
+                    <li><a href="features.html#run">Run & Test</a></li>
+                    <li><a href="features.html#stress">Stress Testing</a></li>
+                </ul>
+            </li>
             <li><a href="download.html">Download</a></li>
-            <li><a href="docs/index.html">Docs</a></li>
         </ul>
+        <div class="nav-right">
+            <a href="docs/index.html">Docs</a>
+        </div>
     </nav>
     <section class="features">
         <div class="container">
             <h1>Features</h1>
             <div class="three-column">
-                <div class="feature">
+                <div class="feature" id="fetch">
                     <div class="icon">📥</div>
                     <h3>Fetch Samples</h3>
                     <p>Automatically download sample test cases from Codeforces and other platforms with a single command.</p>
                 </div>
-                <div class="feature">
+                <div class="feature" id="run">
                     <div class="icon">⚡</div>
                     <h3>Run & Test</h3>
                     <p>Compile and run your solutions in C++, Java, Python against all test cases with clear, colored diffs for easy debugging.</p>
                 </div>
-                <div class="feature">
+                <div class="feature" id="stress">
                     <div class="icon">🔍</div>
                     <h3>Stress Testing</h3>
                     <p>Perform automatic stress testing to find edge cases and ensure your code is robust under various inputs.</p>
