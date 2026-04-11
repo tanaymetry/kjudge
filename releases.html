@@ -14,6 +14,44 @@
             --text: #1f2937;
             --light-bg: #f8fafc;
         }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
         * {
             margin: 0;
             padding: 0;
@@ -40,6 +78,7 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid #e2e8f0;
+            animation: slideDown 0.5s ease-out;
         }
         nav .logo img {
             height: 40px;
@@ -123,6 +162,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            animation: fadeIn 0.8s ease-out;
         }
         .hero h1 {
             font-size: 3rem;
@@ -139,6 +179,7 @@
         }
         .section {
             padding: 3rem 2rem;
+            animation: fadeIn 0.8s ease-out;
         }
         .release-list {
             max-width: 900px;
@@ -150,6 +191,13 @@
             margin-bottom: 1.5rem;
             background: #ffffff;
             border-radius: 0;
+            animation: slideUp 0.6s ease-out both;
+            transition: all 0.3s ease;
+        }
+        .release-card:hover {
+            box-shadow: 0 12px 32px rgba(30, 58, 138, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-4px);
         }
         .release-header {
             display: flex;
@@ -197,11 +245,13 @@
             border-radius: 0;
             font-size: 0.95rem;
             font-weight: 400;
-            transition: background 0.2s;
+            transition: all 0.3s ease;
             display: inline-block;
         }
         .download-btn:hover {
             background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
         }
         .download-btn.secondary {
             background: transparent;
@@ -210,12 +260,14 @@
         }
         .download-btn.secondary:hover {
             background: var(--light-bg);
+            transform: translateY(-2px);
         }
         .footer {
             background: var(--primary);
             color: #ffffff;
             padding: 4rem 2rem 2rem;
             margin-top: 4rem;
+            animation: fadeIn 0.8s ease-out;
         }
         .footer-content {
             max-width: 1200px;
@@ -255,12 +307,13 @@
             color: #ffffff;
             text-decoration: none;
             opacity: 0.85;
-            transition: opacity 0.2s;
+            transition: opacity 0.2s ease, transform 0.2s ease;
             font-size: 0.95rem;
         }
         .footer-section a:hover {
             opacity: 1;
             text-decoration: underline;
+            transform: translateX(2px);
         }
         .footer-divider {
             height: 1px;
@@ -292,13 +345,14 @@
             border: 1px solid rgba(255, 255, 255, 0.3);
             color: #ffffff;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: all 0.3s ease;
             font-size: 1.1rem;
             border-radius: 0;
         }
         .footer-social a:hover {
             background: rgba(255, 255, 255, 0.25);
             border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
         }
     </style>
 </head>
