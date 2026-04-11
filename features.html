@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - kJudge</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --background: #ffffff;
+            --text: #1f2937;
+            --light-bg: #f8fafc;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--background);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .features {
+            padding-top: 100px; /* Account for fixed nav */
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature {
+            background: var(--background);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .feature h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .feature p {
+            color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">kJudge</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="docs/index.html">Docs</a></li>
+        </ul>
+    </nav>
+    <section class="features">
+        <div class="container">
+            <h1 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Features</h1>
+            <div class="three-column">
+                <div class="feature">
+                    <h3>Fetch Samples</h3>
+                    <p>Automatically download sample test cases from Codeforces and other platforms.</p>
+                </div>
+                <div class="feature">
+                    <h3>Run & Test</h3>
+                    <p>Compile and run your solutions in C++, Java, Python against all test cases with clear diffs.</p>
+                </div>
+                <div class="feature">
+                    <h3>Stress Testing</h3>
+                    <p>Perform automatic stress testing to find edge cases and ensure robustness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

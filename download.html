@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download - kJudge</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --background: #ffffff;
+            --text: #1f2937;
+            --light-bg: #f8fafc;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--background);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+        }
+        .download {
+            padding-top: 100px; /* Account for fixed nav */
+            min-height: 100vh;
+            background: var(--light-bg);
+        }
+        .download h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .download p {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+        .download a {
+            background: var(--primary);
+            color: var(--background);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .download a:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">kJudge</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="docs/index.html">Docs</a></li>
+        </ul>
+    </nav>
+    <section class="download">
+        <div class="container">
+            <h1>Download kJudge</h1>
+            <p>Ready to boost your competitive programming workflow?</p>
+            <a href="https://github.com/Byte-ne/kJudge/releases">Download Now</a>
+        </div>
+    </section>
+</body>
+</html>
